@@ -1,6 +1,6 @@
 # ADR 0001: Flash-mode architecture for the key-heat overlay
 
-Status: Proposed
+Status: Accepted
 Date: 2026-12-21
 
 ## Context

@@ -1,0 +1,26 @@
+local n = require("key-heat.capture").normalize
+local function eq(typed, want)
+  local got = n(typed)
+  assert(vim.deep_equal(got, want), vim.inspect(typed) .. " -> " .. vim.inspect(got) .. ", want " .. vim.inspect(want))
+end
+local function t(s) return vim.api.nvim_replace_termcodes(s, true, false, true) end
+
+eq("a", { "a" })
+eq("A", { "shift", "a" })
+eq("!", { "shift", "1" })
+eq("5", { "5" })
+eq(":", { "shift", ";" })
+eq(";", { ";" })
+eq(t("<C-W>"), { "ctrl", "w" })
+eq(t("<Space>"), { "space" })
+eq(t("<M-x>"), { "alt", "x" })
+eq(t("<Esc>"), { "esc" })
+eq(t("<CR>"), { "enter" })
+eq(t("<BS>"), { "bs" })
+eq(t("<LeftMouse>"), {})
+eq(t("<Cmd>foo<CR>"), {})
+eq(t("<F1>"), {})
+eq("", {})
+eq("é", {})
+eq("ab", {})
+print("capture_spec ok")

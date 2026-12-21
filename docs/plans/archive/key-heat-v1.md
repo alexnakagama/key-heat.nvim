@@ -1,3 +1,4 @@
+Status: done 2026-12-21
 # key-heat v1 (flash mode)
 **Goal:** a mini QWERTY keyboard in the top-right corner of Neovim that flashes and fades each key as you type it.   **ADR:** `ADR.md`
 
