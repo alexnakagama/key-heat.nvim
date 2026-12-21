@@ -21,9 +21,9 @@ function State:levels(now_ms)
   for id, t in pairs(self.pressed) do
     local age = now_ms - t
     if age < self.hot_ms then
-      out[id] = "hot"
+      out[id] = 1
     elseif age < self.warm_ms then
-      out[id] = "warm"
+      out[id] = (self.warm_ms - age) / (self.warm_ms - self.hot_ms)
     else
       self.pressed[id] = nil
     end

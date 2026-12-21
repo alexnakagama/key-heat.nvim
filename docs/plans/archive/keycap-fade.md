@@ -1,3 +1,4 @@
+Status: done 2026-12-21
 # Keycaps, stagger fix, smooth fade
 **Goal:** draw each key as a tinted keycap, put the rows in a real keyboard stagger, and fade lit keys smoothly instead of switching hot → warm → off.
 ## Decisions

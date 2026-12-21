@@ -13,8 +13,16 @@ for _, id in ipairs(ids) do
   assert(line, "bad row for " .. id)
   assert(c.col_s < c.col_e and c.col_e <= #line, "bad range for " .. id)
   if #id == 1 then
-    assert(line:sub(c.col_s + 1, c.col_e) == id, "label mismatch for " .. id)
+    assert(vim.trim(line:sub(c.col_s + 1, c.col_e)) == id, "label mismatch for " .. id)
   end
+end
+
+local function dcol(id)
+  local c = cells[id]
+  return vim.fn.strdisplaywidth(lines[c.row + 1]:sub(1, c.col_s))
+end
+for id, col in pairs({ ["1"] = 6, q = 8, a = 9, z = 11 }) do
+  assert(dcol(id) == col, id .. " at " .. dcol(id) .. ", want " .. col)
 end
 
 local n = 0
@@ -23,5 +31,5 @@ assert(n == #ids, "unexpected extra cells: " .. n)
 
 local w = layout.width()
 for _, l in ipairs(lines) do assert(vim.fn.strdisplaywidth(l) <= w) end
-assert(w >= 20 and w <= 30, "width " .. w)
+assert(w >= 44 and w <= 52, "width " .. w)
 print("layout_spec ok, width=" .. w)

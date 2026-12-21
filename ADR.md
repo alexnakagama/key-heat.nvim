@@ -135,6 +135,20 @@ plugin/key-heat.lua
   becomes visible to Lua and exposes key-up events. A true "held" state would
   then be possible and the ticker model might change.
 
+## Amendment: keycaps, stagger and smooth fade
+
+- Keys are drawn as padded caps (` x `, one column between keys) with an explicit
+  per-row `indent` for the stagger. Every cell gets an extmark, so idle keys use
+  `KeyHeatKey`. The overlay is 50 columns wide.
+- `State:levels` now returns a number `t` in (0, 1] per key: 1 while age < `hot_ms`,
+  then linear to 0 at `warm_ms`. Option names are unchanged.
+- Render maps `t` to one of 8 generated groups `KeyHeat1..8`, blended
+  Hot → Warm → Key (`lua/key-heat/color.lua`, pure and tested). They are rebuilt on
+  `ColorScheme`. Without `termguicolors` or an RGB bg, it falls back to
+  `KeyHeatHot` / `KeyHeatWarm`.
+- The ticker, state table and capture design above are unchanged. The fade is
+  still a pure function of state and age.
+
 ## Follow-ups
 
 - Heatmap mode (frequency counts, saving them) as a separate ADR.

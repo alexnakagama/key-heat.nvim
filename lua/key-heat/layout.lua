@@ -14,12 +14,14 @@ local function concat(...)
   return out
 end
 
+-- Each row: indent (display cols) + keys. Keys are drawn as padded caps (" x ")
+-- separated by one blank column.
 local ROWS = {
-  concat({ k("esc") }, chars("1234567890"), { k("bs", "⌫") }),
-  concat({ { label = " " } }, chars("qwertyuiop")),
-  concat(chars("asdfghjkl;"), { k("enter", "⏎") }),
-  concat({ k("shift", "⇧") }, chars("zxcvbnm,./")),
-  { k("ctrl", "⌃"), k("alt", "⌥"), k("space", "▁▁▁▁▁▁▁▁") },
+  { indent = 0, concat({ k("esc") }, chars("1234567890"), { k("bs", "⌫") }) },
+  { indent = 8, chars("qwertyuiop") },
+  { indent = 9, concat(chars("asdfghjkl;"), { k("enter", "⏎") }) },
+  { indent = 7, concat({ k("shift", "⇧") }, chars("zxcvbnm,./")) },
+  { indent = 11, { k("ctrl", "⌃"), k("alt", "⌥"), k("space", ("▁"):rep(17)) } },
 }
 
 local lines, cells, width
@@ -27,17 +29,17 @@ local lines, cells, width
 local function build()
   lines, cells, width = {}, {}, 0
   for r, row in ipairs(ROWS) do
-    local parts, col = {}, 0
-    for i, key in ipairs(row) do
+    local parts = { (" "):rep(row.indent) }
+    local col = row.indent -- byte col (indent is ASCII)
+    for i, key in ipairs(row[1]) do
       if i > 1 then
         parts[#parts + 1] = " "
         col = col + 1
       end
-      if key.id then
-        cells[key.id] = { row = r - 1, col_s = col, col_e = col + #key.label }
-      end
-      parts[#parts + 1] = key.label
-      col = col + #key.label
+      local cap = " " .. key.label .. " "
+      cells[key.id] = { row = r - 1, col_s = col, col_e = col + #cap }
+      parts[#parts + 1] = cap
+      col = col + #cap
     end
     local line = table.concat(parts)
     lines[r] = line

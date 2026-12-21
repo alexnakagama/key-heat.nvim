@@ -59,6 +59,13 @@ function M.setup(o)
   end, ns)
   group = vim.api.nvim_create_augroup("KeyHeat", { clear = true })
   vim.api.nvim_create_autocmd("VimResized", { group = group, callback = render.reposition })
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = group,
+    callback = function()
+      render.refresh_hl()
+      if visible then render.draw(state:levels(now())) end
+    end,
+  })
   if opts.enabled then M.show() else M.hide() end
 end
 
